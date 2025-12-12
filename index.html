@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>IAJANADS | Estratega y Lanzador de Meta Ads</title>
+    <style>
+        /* Estilos Base para claridad */
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f7f6; }
+        .container { max-width: 1000px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; text-align: center; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px;
+            font-size: 16px;
+        }
+        button:hover { background-color: #218838; }
+        .section { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        
+        /* Estilos para la Salida del Plan */
+        #plan-output { 
+            white-space: pre-wrap; /* Mantiene el formato Markdown */
+            background-color: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 4px; 
+            margin-top: 20px; 
+            border-left: 5px solid #007bff; /* Borde de color para destacar */
+        }
+        .loading { text-align: center; font-size: 1.2em; color: #007bff; margin-top: 20px; }
+        
+        /* Estilos específicos para Edición de Creativos */
+        #creativos-panel {
+            border: 2px solid #ffc107; /* Color de advertencia para revisión */
+            padding: 20px; 
+            margin-top: 20px; 
+            display: none;
+            background-color: #fffbe6;
+        }
+        .creative-unit {
+            border: 1px solid #ffc107; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 6px;
+            background-color: #ffffff;
+        }
+        .creative-unit h3 { color: #dc3545; margin-top: 0; }
+        .creative-unit textarea { height: 120px; }
+        .creative-unit input[type="file"] { margin-top: 10px; padding: 5px; border: 1px solid #007bff; background-color: #e9f0ff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>IAJANADS 🚀 Estratega y Lanzador de Meta Ads</h1>
+
+    <div class="section">
+        <h2>1. Datos de la Cuenta y Estrategia</h2>
+        <form id="ads-form">
+            <label for="token">Token de Acceso de Meta (Largo Plazo):</label>
+            <input type="text" id="token" placeholder="EAA..." required>
+
+            <label for="idCuenta">ID de la Cuenta Publicitaria (ej: act_123456789):</label>
+            <input type="text" id="idCuenta" placeholder="act_..." required>
+
+            <label for="pageId">ID de la Página de Facebook:</label>
+            <input type="text" id="pageId" placeholder="ID de la Página" required>
+
+            <label for="websiteUrl">URL del Sitio Web/Hotmart:</label>
+            <input type="text" id="websiteUrl" value="https://mi-curso-sublimacion.hotmart.com" required>
+
+            <label for="pixelId">ID del Píxel de Meta:</label>
+            <input type="text" id="pixelId" placeholder="ID del Píxel">
+
+            <label for="whatsappId">ID del Número de WhatsApp (Opcional - Requerido para objetivos de Mensajes):</label>
+            <input type="text" id="whatsappId" placeholder="ID de tu WhatsApp Business">
+            
+            <hr>
+
+            <label for="metodologia_elegida">Metodología de Estructura de Campaña:</label>
+            <select id="metodologia_elegida" required>
+                <option value="power_funnel" selected>12. POWER FUNNEL</option>
+                <option value="atlas">1. ATLAS (Advantage+ Automation)</option>
+                <option value="platinum">2. PLATINUM AGENCY 12.0</option>
+                <option value="esfera">3. MÉTODO ESFERA</option>
+                <option value="closing_lab">4. MEGA ESTRUCTURA "THE CLOSING LAB"</option>
+                <option value="valhalla">5. VALHALLA (LTV Funnel)</option>
+                <option value="barbell">6. BARBELL STRATEGY</option>
+                <option value="andromeda">7. ANDRÓMEDA 2025</option>
+                <option value="sniper">8. SNIPER (Cierre WhatsApp)</option>
+                <option value="hammer">9. HAMMER (Embudo 360°)</option>
+                <option value="triple_ataque">10. TRIPLE ATAQUE</option>
+                <option value="closer_machine">11. CLOSER MACHINE (WhatsApp con IA)</option>
+                <option value="hercules">13. HÉRCULES (Microsegmentación ABO)</option>
+                <option value="laser">14. LÁSER 2025 (Máxima Precisión)</option>
+                <option value="saturacion">15. SATURACIÓN INTELIGENTE 9x9</option>
+            </select>
+
+            <label for="presupuestoTotal">Presupuesto Diario Total (COP):</label>
+            <input type="number" id="presupuestoTotal" value="300000" required>
+
+            <label for="negocio">Descripción de tu Negocio/Curso (Ej: Curso de Sublimación):</label>
+            <input type="text" id="negocio" value="Curso online de $57 USD sobre el rentable negocio de la sublimación para emprender desde casa." required>
+
+            <label for="publico">Público Objetivo/Buyer Persona (Ej: Mujeres 25-45, emprendedoras, buscan ingreso extra):</label>
+            <input type="text" id="publico" value="Mujeres y hombres de 25-50 años, interesados en artes manuales, Hotmart y emprender desde casa." required>
+
+            <button type="button" onclick="generarPlan()">2. Generar Plan de Ataque y Copys con Gemini</button>
+        </form>
+    </div>
+
+    <div id="creativos-panel">
+        <h2>3. Revisión y Carga de Creativos (Edita los Copys y Sube el Visual)</h2>
+        <form id="creativos-form" enctype="multipart/form-data">
+            </form>
+        <button type="button" id="lanzar-btn" onclick="lanzarCampana()" disabled>4. LANZAR CAMPAÑA COMPLETA EN META ADS</button>
+    </div>
+
+    <div class="section">
+        <h2>5. Plan de Ataque Detallado (Gemini)</h2>
+        <pre id="plan-output">Esperando la generación del plan de ataque...</pre>
+    </div>
+
+    <div id="loading" class="loading" style="display:none;">Cargando...</div>
+    <div id="message-output" class="section"></div>
+</div>
+
+<script>
+    let creativeDataFromAI = [];
+
+    // --- FUNCION 1: GENERAR PLAN Y COPIES (Llama a netlify/functions/generar_plan.js) ---
+    async function generarPlan() {
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('plan-output').textContent = 'Generando estrategia con IA...';
+        document.getElementById('creativos-panel').style.display = 'none';
+        document.getElementById('message-output').innerHTML = '';
+        
+        const data = {
+            token: document.getElementById('token').value,
+            idCuenta: document.getElementById('idCuenta').value,
+            presupuestoTotal: parseFloat(document.getElementById('presupuestoTotal').value),
+            metodologia_elegida: document.getElementById('metodologia_elegida').value,
+            negocio: document.getElementById('negocio').value,
+            publico: document.getElementById('publico').value,
+        };
+
+        try {
+            const response = await fetch('/.netlify/functions/generar_plan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) throw new Error('Error al obtener la respuesta de la IA.');
+
+            const result = await response.json();
+            
+            // Mostrar el plan de texto (plan_markdown)
+            document.getElementById('plan-output').textContent = result.plan_markdown;
+            
+            // Almacenar los datos de creativos y renderizar el panel de edición
+            creativeDataFromAI = result.creativos_json;
+            renderCreativesPanel();
+
+        } catch (error) {
+            document.getElementById('plan-output').textContent = `Error: ${error.message}. Verifica la configuración del backend y el JSON devuelto.`;
+        } finally {
+            document.getElementById('loading').style.display = 'none';
+        }
+    }
+
+    // --- FUNCION AUXILIAR: RENDERIZAR PANEL DE EDICIÓN ---
+    function renderCreativesPanel() {
+        const panel = document.getElementById('creativos-form');
+        panel.innerHTML = '';
+
+        creativeDataFromAI.forEach((creative, index) => {
+            const unit = document.createElement('div');
+            unit.className = 'creative-unit';
+            unit.innerHTML = `
+                <h3>Anuncio #${index + 1}: ${creative.nombre_anuncio}</h3>
+                
+                <label>Copiar Principal (Sesgos y Dolor):</label>
+                <textarea id="copy_principal_${index}" rows="5">${creative.copy_principal}</textarea>
+                
+                <label>Título / Headline (Ataque Rápido):</label>
+                <input type="text" id="titulo_headline_${index}" value="${creative.titulo_headline}">
+                
+                <label>Descripción (Prueba Social/Garantía):</label>
+                <input type="text" id="descripcion_ad_${index}" value="${creative.descripcion_ad}">
+                
+                <label>Llamado a la Acción (CTA sugerido: ${creative.llamado_a_accion}):</label>
+                <select id="cta_accion_${index}">
+                    <option value="COMPRAR_AHORA" ${creative.llamado_a_accion === 'COMPRAR_AHORA' ? 'selected' : ''}>COMPRAR AHORA</option>
+                    <option value="MAS_INFORMACION" ${creative.llamado_a_accion === 'MAS_INFORMACION' ? 'selected' : ''}>MÁS INFORMACIÓN</option>
+                    <option value="ENVIAR_MENSAJE" ${creative.llamado_a_accion === 'ENVIAR_MENSAJE' ? 'selected' : ''}>ENVIAR MENSAJE</option>
+                    <option value="REGISTRARSE" ${creative.llamado_a_accion === 'REGISTRARSE' ? 'selected' : ''}>REGISTRARSE</option>
+                </select>
+                
+                <label>Carga el Creativo Visual (Imagen o Video para Anuncio #${index + 1}):</label>
+                <input type="file" name="creativo_file_${index}" accept="image/*,video/*" required>
+            `;
+            panel.appendChild(unit);
+        });
+
+        document.getElementById('creativos-panel').style.display = 'block';
+        document.getElementById('lanzar-btn').disabled = false;
+    }
+
+    // --- FUNCION 2: LANZAR CAMPAÑA (Llama a netlify/functions/lanzador_meta_ads.js) ---
+    async function lanzarCampana() {
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('message-output').innerHTML = '<p style="color: #007bff;">Iniciando proceso de subida de creativos y lanzamiento en Meta Ads...</p>';
+        document.getElementById('lanzar-btn').disabled = true;
+
+        const form = document.getElementById('creativos-form');
+        const formData = new FormData(); // Usamos FormData para manejar archivos y datos
+
+        // 1. Recolectar datos técnicos y de la IA/Edición
+        const adSetData = {
+            token: document.getElementById('token').value,
+            idCuenta: document.getElementById('idCuenta').value,
+            presupuestoTotal: parseFloat(document.getElementById('presupuestoTotal').value),
+            metodologia_elegida: document.getElementById('metodologia_elegida').value,
+            pageId: document.getElementById('pageId').value,
+            pixelId: document.getElementById('pixelId').value,
+            websiteUrl: document.getElementById('websiteUrl').value,
+            whatsappId: document.getElementById('whatsappId').value,
+            
+            // 2. Recolectar los datos editables de los 3 creativos
+            editedCreatives: creativeDataFromAI.map((creative, index) => ({
+                ...creative,
+                copy_principal: document.getElementById(`copy_principal_${index}`).value,
+                titulo_headline: document.getElementById(`titulo_headline_${index}`).value,
+                descripcion_ad: document.getElementById(`descripcion_ad_${index}`).value,
+                llamado_a_accion: document.getElementById(`cta_accion_${index}`).value,
+            }))
+        };
+        
+        // 3. Adjuntar el JSON de datos editados al FormData (como un string)
+        formData.append('adSetData', JSON.stringify(adSetData));
+
+        // 4. Adjuntar los archivos de creativos al FormData
+        const fileInputs = form.querySelectorAll('input[type="file"]');
+        fileInputs.forEach(input => {
+            if (input.files.length > 0) {
+                // Adjuntamos el archivo usando el 'name' del input (creativo_file_0, _1, etc.)
+                formData.append(input.name, input.files[0]); 
+            }
+        });
+
+        try {
+            // Enviamos el FormData al lanzador. Netlify se encarga de procesar el multipart.
+            const response = await fetch('/.netlify/functions/lanzador_meta_ads', {
+                method: 'POST',
+                body: formData 
+                // NO definir Content-Type, FormData lo hace automáticamente con el boundary
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                document.getElementById('message-output').innerHTML = `<h3 style="color: red;">❌ ERROR DE LANZAMIENTO</h3><p>Revisa la consola para detalles de Meta Ads.</p><pre>${JSON.stringify(result.error, null, 2)}</pre>`;
+            } else {
+                document.getElementById('message-output').innerHTML = `<h3 style="color: green;">✅ CAMPAÑA LANZADA CON ÉXITO</h3><p>${result.message}</p><pre>${JSON.stringify(result.adSets, null, 2)}</pre>`;
+            }
+        } catch (error) {
+            document.getElementById('message-output').innerHTML = `<h3 style="color: red;">❌ ERROR DE CONEXIÓN</h3><p>${error.message}</p>`;
+        } finally {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('lanzar-btn').disabled = false;
+        }
+    }
+</script>
+</body>
+</html>
